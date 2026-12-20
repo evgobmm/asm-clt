@@ -1,0 +1,135 @@
+version: "v0.4"
+
+project:
+  name: Global and one-point fluctuations of uniform alternating sign matrices
+  description: >-
+    For a uniformly random N × N alternating sign matrix, integrals of the centered
+    height against continuous functions compactly supported in the liquid
+    region converge jointly to a Gaussian vector with Dirichlet covariance.
+    Along any sequence tending to a liquid point, the centered height divided
+    by √(log N) has a Gaussian limit with explicit variance. In both cases
+    the second moments converge.
+  authors: [Alexey Bufetov, Evgeny Obukhov]
+  responsible_maintainers: [Evgeny Obukhov]
+  license: Apache-2.0
+
+sources:
+  - title: Global and one-point fluctuations of uniform alternating sign matrices
+    authors: [Alexey Bufetov, Evgeny Obukhov]
+    type: unpublished manuscript
+    location: "Theorems 1.1 and 1.2, pp. 1–2. Height tables in §2.1."
+    relationship: formalizes
+    note: The corner-sum bijection in Paper/Heights.lean preserves the uniform measure.
+  - title: A Lean Proof of the Central Limit Theorem for the Height Function of Uniform Alternating Sign Matrices
+    authors: [Alexey Bufetov, Evgeny Obukhov]
+    id: https://doi.org/10.5281/zenodo.25250888
+    type: other
+    location: "Version 1.0.0, README.md and ComparatorChallenges/STATEMENT_MAP.md"
+    relationship: formalizes
+    note: Paper/MatrixLimits.lean retains the global theorem for continuous tests on the whole square.
+  - title: A Lean Proof of the Central Limit Theorem for the Height Function of Uniform Alternating Sign Matrices (announcement)
+    authors: [Alexey Bufetov, Evgeny Obukhov]
+    id: https://github.com/evgobmm/asm-clt/blob/80a3e474612327d4e58e1510316fb0eef104d53a/README.md
+    type: other
+    location: Announcement of 16 December 2026
+    relationship: formalizes
+  - title: The limit shape of uniform alternating sign matrices
+    authors: [Alexey Bufetov, Evgeny Obukhov]
+    id: https://arxiv.org/abs/2612.02173
+    type: paper
+    relationship: background
+    note: Identifies the limit shape for the equal-weight six-vertex model with domain-wall boundary conditions.
+  - title: Inhomogeneous Gaussian Free Field inside the interacting arctic curve
+    authors: [Etienne Granet, Louise Budzynski, Jérôme Dubail, Jesper Lykke Jacobsen]
+    id: https://arxiv.org/abs/1807.07927
+    type: paper
+    relationship: background
+    note: >-
+      Gives evidence for spatially varying Gaussian fluctuations under domain-wall
+      boundary conditions. Here the entropy Hessian determines the covariance.
+  - title: Gaussian free field convergence of the six-vertex model with −1 ≤ Δ ≤ −1/2
+    authors: [Hugo Duminil-Copin, Karol Kajetan Kozlowski, Piet Lammers, Ioan Manolescu]
+    id: https://arxiv.org/abs/2603.06268
+    type: paper
+    relationship: background
+    note: >-
+      Treats a related full-plane limit for weights a = b = 1 and
+      √3 ≤ c ≤ 2. The uniform model here has a = b = c = 1.
+  - title: The Gaussian free field limit of the balanced six-vertex model with variance multiplier 1/arcsin(c/2)
+    authors: [OpenAI]
+    id: https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/The-Gaussian-free-field-limit-of-the-balanced-six-vertex-model-with-variance-multiplier-1-over-arcsin-c-over-2-September-23-2026/The-Gaussian-free-field-limit-of-the-balanced-six-vertex-model-with-variance-multiplier-1-over-arcsin-c-over-2-September-23-2026.pdf
+    type: paper
+    location: Preprint of 23 September 2026
+    relationship: background
+    note: >-
+      Includes equal weights in a full-plane limit of balanced tori.
+      The present results concern the square with domain-wall boundary conditions.
+
+related_formalizations:
+  - id: https://doi.org/10.5281/zenodo.25250888
+    relationship: adapts
+    note: The new proof of the archived global theorem compares move rates via the short-time resolvent.
+  - id: https://github.com/evgobmm/asm-limit-shape/tree/f21b45c8cce49f0710ca18be35f2a0efac2f9320
+    relationship: builds-on
+    note: ASMLimitShape ports the required modules of the authors' limit-shape proof.
+
+classification:
+  arxiv: [math.PR, math-ph]
+  msc2020: [60F05, 82B41]
+
+status:
+  scope: Joint global fluctuations, one-point fluctuations and convergence of second moments.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  main_results:
+    - declaration: ASMFluctuations.global_fluctuations
+      file: Solution.lean
+      description: Joint Gaussian limit of integrated heights with Dirichlet covariance.
+      comparator_config: comparator.json
+      axioms: [propext, Quot.sound, Classical.choice]
+      sorry_count: 0
+    - declaration: ASMFluctuations.one_point_fluctuations
+      file: Solution.lean
+      description: Gaussian limit and exact coefficient of the logarithmic variance at a moving point.
+      comparator_config: comparator.json
+      axioms: [propext, Quot.sound, Classical.choice]
+      sorry_count: 0
+
+automation:
+  methods:
+    - method: agent
+      models: [Astra 6.3]
+      tool_setup: Developed the revised global proof from the fixed statement and mathematical notes.
+    - method: agent
+      framework: Codex
+      tool_setup: >-
+        Ported the global proof to modules and formalized Theorem 1.2.
+        A separate agent wrote both statements from the manuscript and
+        Mathlib without seeing the Lean proofs.
+  notes: >-
+    The authors supplied the manuscript. The one-point proof combines
+    the logarithmic test of §13 with local estimates from the global proof.
+
+review:
+  status: self-assessed
+  notes: >-
+    The authors reviewed the archived global statement. The manuscript
+    comparison and review of this formalization were computer-assisted.
+    Only the two reference proofs in Challenge.lean use placeholders.
+
+fidelity:
+  divergences: >-
+    The reference uses the height tables of §2 and includes existence
+    and regularity of the limit shape and surface tension. In Theorem 1.1,
+    test functions are extended by zero outside the liquid region.
+
+alignment:
+  statements:
+    - source: "Theorem 1.1 of the manuscript"
+      lean: ASMFluctuations.global_fluctuations
+      module: Solution
+      status: proved
+    - source: "Theorem 1.2 of the manuscript"
+      lean: ASMFluctuations.one_point_fluctuations
+      module: Solution
+      status: proved

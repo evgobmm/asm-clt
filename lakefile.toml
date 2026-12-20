@@ -1,0 +1,35 @@
+name = "ASMCLT"
+version = "1.1.0"
+defaultTargets = ["Solution", "Challenge"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.35.0"
+
+[[lean_lib]]
+name = "ASMLimitShape"
+globs = ["ASMLimitShape.+"]
+moreLeanArgs = ["-s65536"]
+
+[[lean_lib]]
+name = "ASMCLT"
+globs = ["ASMCLT.+"]
+moreLeanArgs = ["-s65536"]
+
+[[lean_lib]]
+name = "ASMPoint"
+globs = ["ASMPoint.+"]
+moreLeanArgs = ["-s65536"]
+
+[[lean_lib]]
+name = "Paper"
+globs = ["Paper.+"]
+moreLeanArgs = ["-s65536"]
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"
