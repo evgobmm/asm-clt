@@ -2,6 +2,8 @@
 
 **Alexey Bufetov and Evgeny Obukhov**
 
+We prove global and one-point central limit theorems for the height function of a uniformly random alternating sign matrix, equivalently the six-vertex model at the ice point with domain-wall boundary conditions.
+
 Let $C_N(i/N,j/N)$ be the sum of the entries in the upper-left $i\times j$ rectangle of a uniformly random $N\times N$ alternating sign matrix. Interpolate bilinearly on each grid cell of $S=[0,1]^2$ and write $H_N=C_N-\mathbb E C_N$.
 
 Let $c$ be the [limit shape](https://arxiv.org/abs/2612.02173) of $C_N/N$, $D$ its [liquid region](Challenge.lean#L31-L35) and $\tau$ the [surface tension](Challenge.lean#L85-L95) (negative entropy per cell). Set
