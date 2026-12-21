@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Central limit theorems for the six-vertex model at the ice point — Bufetov and Obukhov</title>
+  <meta name="description" content="Global and one-point height fluctuations of the six-vertex model with domain-wall boundary conditions, equivalently uniform alternating sign matrices. Both central limit theorems are proved in Lean.">
+  <meta name="author" content="Alexey Bufetov">
+  <meta name="author" content="Evgeny Obukhov">
+  <style>
+    :root { color-scheme: light; --ink: #182b38; --accent: #085d61; --line: #cddbd9; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 0 1.35rem; color: var(--ink); background: #fdfdfa;
+      font: 1.14rem/1.61 Georgia, "Times New Roman", serif; }
+    main { margin: auto; max-width: 44rem; padding: clamp(2rem, 6vw, 4rem) 0; }
+    h1, h2 { text-wrap: balance; }
+    h1 { font-size: clamp(2rem, 5.6vw, 2.8rem); letter-spacing: -.028em;
+      font-weight: 500; line-height: 1.12; margin: 0 0 .7rem; }
+    h2 { font-size: 1.4rem; line-height: 1.28; margin: 0 0 .55rem; }
+    header { padding-bottom: 1.35rem; border-top: 3px solid var(--accent); padding-top: 1.6rem; }
+    header p { color: var(--accent); font-size: 1.19rem; margin: 0; }
+    section, footer { border-top: 1px solid var(--line); margin-top: 1.5rem; padding-top: 1.35rem; }
+    p { margin: 0 0 .9rem; }
+    a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: .18em; }
+    a:hover, a:focus-visible { color: #8a361d; }
+    .number, .refs, footer { font: .94rem/1.55 system-ui, sans-serif; }
+    .number { display: block; margin-bottom: .3rem; color: var(--accent); font-weight: 600; }
+    .refs { display: flex; flex-wrap: wrap; gap: .45rem 1.2rem; margin: .65rem 0 0; }
+    .math { font-family: "Cambria Math", "STIX Two Math", "Times New Roman", serif; }
+    sub, sup { line-height: 0; font-size: .72em; }
+    .formula { text-align: center; font-size: 1.15em; line-height: 1.55; margin: 1rem auto; }
+    footer p:last-child { margin-bottom: 0; }
+    @media print {
+      body { font-size: 11pt; padding: 0; background: white; }
+      main { padding: 0; }
+      h1 { font-size: 22pt; }
+      section, footer { break-inside: avoid; padding-top: .7rem; margin-top: .7rem; }
+      .refs, .number, footer { font-size: 9pt; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Central limit theorems for the six-vertex model at the ice point</h1>
+      <p>Alexey Bufetov and Evgeny Obukhov</p>
+    </header>
+
+    <p>We prove two central limit theorems for the height function of the six-vertex model on an <span class="math"><i>N</i> × <i>N</i></span> square with domain-wall boundary conditions (DWBC). At the ice point the weights are equal <span class="math">(<i>a</i> = <i>b</i> = <i>c</i> = 1)</span>, and the model is equivalent to a uniformly random alternating sign matrix (ASM).</p>
+
+    <p>We use the corner-sum convention. At the grid point <span class="math">(<i>i</i>/<i>N</i>, <i>j</i>/<i>N</i>)</span>, the height <span class="math"><i>C</i><sub><i>N</i></sub></span> is the sum of the entries in the first <i>i</i> rows and first <i>j</i> columns. We interpolate bilinearly and center by subtracting the mean.</p>
+    <p class="formula math"><i>H</i><sub><i>N</i></sub> = <i>C</i><sub><i>N</i></sub> − 𝔼<i>C</i><sub><i>N</i></sub>.</p>
+
+    <p>Let <i>D</i> be the liquid region of the <a href="https://arxiv.org/abs/2612.02173">limit shape</a> of <span class="math"><i>C</i><sub><i>N</i></sub>/<i>N</i></span>. Write <span class="math"><i>A</i>(<i>z</i>)</span> for the Hessian of the surface tension evaluated at the slope of the limit shape at <i>z</i>.</p>
+
+    <section id="global">
+      <h2><span class="number">Theorem 1.1</span>Global fluctuations</h2>
+      <p>Integrate the centered height against any finite family of continuous functions compactly supported in <i>D</i>. These integrals converge jointly to a centered Gaussian vector, with convergence of all second moments. For a test function <i>f</i> the limiting variance is</p>
+      <p class="math formula"><i>V</i>(<i>f</i>) = sup<sub><i>w</i></sub> { 2 ∫<sub><i>D</i></sub> <i>fw</i> − ∫<sub><i>D</i></sub> (∇<i>w</i>)<sup>T</sup> <i>A</i> ∇<i>w</i> },</p>
+      <p>where <i>w</i> ranges over smooth functions compactly supported in <i>D</i>. Polarization gives the limiting covariance.</p>
+      <nav class="refs" aria-label="Global fluctuations">
+        <a href="https://github.com/evgobmm/asm-clt/blob/b4ca22b18a4d4b128463ad2f4e3f2b825d72deb2/Challenge.lean#L115-L158">Lean statement</a>
+        <a href="https://github.com/evgobmm/asm-clt/blob/b4ca22b18a4d4b128463ad2f4e3f2b825d72deb2/Solution.lean#L18-L30">Proof</a>
+        <a href="https://doi.org/10.5281/zenodo.25250888">Earlier global proof on Zenodo</a>
+      </nav>
+    </section>
+
+    <section id="point">
+      <h2><span class="number">Theorem 1.2</span>One-point fluctuations</h2>
+      <p>For any sequence of points <span class="math"><i>z</i><sub><i>N</i></sub></span> in the unit square converging to <span class="math"><i>z</i> ∈ <i>D</i></span>, the one-point central limit theorem (CLT) gives</p>
+      <p class="math formula"><i>H</i><sub><i>N</i></sub>(<i>z</i><sub><i>N</i></sub>) / √(log <i>N</i>) &nbsp;⇒&nbsp; 𝒩(0, σ<sup>2</sup>(<i>z</i>)),</p>
+      <p>where <span class="math">σ<sup>2</sup>(<i>z</i>) = 1 / (2π √(det <i>A</i>(<i>z</i>)))</span>. The variance of the height at <span class="math"><i>z</i><sub><i>N</i></sub></span> divided by <span class="math">log <i>N</i></span> converges to the same constant.</p>
+      <nav class="refs" aria-label="One-point fluctuations">
+        <a href="https://github.com/evgobmm/asm-clt/blob/b4ca22b18a4d4b128463ad2f4e3f2b825d72deb2/Challenge.lean#L160-L174">Lean statement</a>
+        <a href="https://github.com/evgobmm/asm-clt/blob/b4ca22b18a4d4b128463ad2f4e3f2b825d72deb2/Solution.lean#L32-L42">Proof</a>
+      </nav>
+    </section>
+
+    <footer>
+      <p>Both proofs are formalized in Lean 4.35.0.</p>
+      <p>Alexey Bufetov and Evgeny Obukhov. <cite>Global and one-point fluctuations of uniform alternating sign matrices.</cite> 2026.</p>
+      <nav class="refs" aria-label="Formalization">
+        <a href="https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-21-000037&amp;version=1">PALOMAR-2026-12-21-000037 v1</a>
+        <a href="https://github.com/evgobmm/asm-clt/tree/v1.1.0">GitHub v1.1.0</a>
+        <a href="https://data.palomar-registry.org/entries/PALOMAR-2026-12-21-000037-v1.json">Registry data</a>
+      </nav>
+    </footer>
+  </main>
+</body>
+</html>
